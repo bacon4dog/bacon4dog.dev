@@ -1,4 +1,6 @@
 <script lang="ts">
+	import BladeGlass from './BladeGlass.svelte';
+
 	// Constants and Configuration
 	const title = '培根是條狗 | @bacon4dog';
 	const author = '@bacon4dog';
@@ -7,7 +9,6 @@
 	const keywords = '培根是條狗, bacon4dog, 軟體工程師, 前端工程師, 後端工程師, 全端工程師';
 </script>
 
-<!-- Meta Tags Section -->
 <svelte:head>
 	<title>{title}</title>
 	<meta charset="utf-8" />
@@ -30,111 +31,259 @@
 </svelte:head>
 
 <main>
+	<div class="blade" aria-hidden="true"></div>
 	<a href="https://blog.bacon4dog.dev" aria-label="前往培根是條狗的部落格" class="lxgw-wenkai-tc">
-		<span class="handle" aria-hidden="true">@bacon4dog</span>
-		<span class="name" aria-hidden="true">培根是條狗</span>
+		<span class="logo" aria-hidden="true">
+			<span class="handle">@bacon4dog</span>
+			<span class="name">培根是條狗</span>
+		</span>
 	</a>
+	<BladeGlass />
 </main>
-
-<svg class="filters" aria-hidden="true">
-	<defs>
-		<filter id="threshold">
-			<feColorMatrix
-				in="SourceGraphic"
-				type="matrix"
-				values="1 0 0 0 0
-          0 1 0 0 0
-          0 0 1 0 0
-          0 0 0 255 -140"
-			/>
-		</filter>
-	</defs>
-</svg>
 
 <style>
 	main {
+		--loop: 8s;
+		position: relative;
 		display: grid;
 		min-height: 100vh;
 		min-height: 100svh;
+		overflow: clip;
 		place-items: center;
+		background: #030405;
+		touch-action: manipulation;
 	}
 
 	a {
-		display: grid;
-		place-items: center;
-		line-height: 1.2;
-		color: white;
-		filter: url(#threshold) blur(0.6px);
+		--jump: clamp(17px, 4vw, 33px);
+		z-index: 1;
+		color: #f0f0ec;
 		cursor: default;
 		user-select: none;
 	}
 
-	span {
+	a:focus-visible {
+		outline: 1px solid #a8c8db;
+		outline-offset: 5px;
+	}
+
+	.logo {
+		display: grid;
+		place-items: center;
+		line-height: 1.24;
+	}
+
+	.handle,
+	.name {
 		grid-area: 1 / 1;
 		white-space: nowrap;
 	}
 
 	.handle {
-		font-size: clamp(2.75rem, 6vw, 60pt);
+		font-size: clamp(2rem, 11.3vw, 5rem);
 	}
 
 	.name {
-		font-size: clamp(3.5rem, 8vw, 80pt);
+		font-size: clamp(2.35rem, 14vw, 6.25rem);
 		opacity: 0;
+	}
+
+	.blade {
+		display: none;
+		position: absolute;
+		inset: 0;
+		place-items: center;
 		pointer-events: none;
 	}
 
-	.filters {
-		position: absolute;
-		width: 0;
-		height: 0;
+	.blade::before,
+	.blade::after {
+		content: '';
+		grid-area: 1 / 1;
+		opacity: 0;
+	}
+
+	.blade::before {
+		width: 125vmax;
+		height: clamp(80px, 20vh, 190px);
+		background: radial-gradient(ellipse, #799db045, #40617c18 42%, transparent 71%);
+	}
+
+	.blade::after {
+		width: 120vmax;
+		height: 2px;
+		background: linear-gradient(
+			90deg,
+			transparent 7%,
+			#8fb4cf 28%,
+			#fff6de 50%,
+			#8fb4cf 72%,
+			transparent 93%
+		);
+		box-shadow: 0 0 14px #9bc6edb0;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
+		a {
+			animation: bounce var(--loop) infinite;
+		}
+
 		.handle {
-			animation: morph-handle 8s linear infinite;
+			animation: cut-handle var(--loop) infinite;
 		}
 
 		.name {
-			animation: morph-name 8s linear infinite;
+			animation: cut-name var(--loop) infinite;
+		}
+
+		.blade {
+			display: grid;
+		}
+
+		.blade::before {
+			animation: steel-glow var(--loop) infinite;
+		}
+
+		.blade::after {
+			animation: blade-edge var(--loop) infinite;
 		}
 	}
 
-	@keyframes morph-handle {
+	@keyframes bounce {
+		6.25%,
+		18.75%,
+		31.25%,
+		56.25%,
+		68.75%,
+		81.25%,
+		93.75% {
+			transform: translateY(calc(-1 * var(--jump)));
+			animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+		}
 		0%,
-		45%,
+		12.5%,
+		25%,
+		37.5%,
+		49%,
+		62.5%,
+		75%,
+		87.5%,
 		100% {
+			transform: translateY(0);
+			animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+		}
+		43%,
+		44.875% {
+			transform: translateY(calc(-1.55 * var(--jump)));
+			animation-timing-function: cubic-bezier(0.74, 0, 1, 1);
+		}
+	}
+
+	@keyframes cut-handle {
+		0%,
+		46%,
+		100% {
+			clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+			transform: none;
 			filter: blur(0);
 			opacity: 1;
 		}
-		50%,
-		95% {
-			filter: blur(8px);
-			opacity: 0.76;
+		49% {
+			clip-path: polygon(0 58%, 100% 26%, 100% 100%, 0 100%);
+			transform: translate(-8%, 6%) skewX(-10deg);
+			filter: blur(2px);
+			opacity: 0.8;
 		}
-		55%,
-		90% {
-			filter: blur(32px);
+		54%,
+		92% {
+			clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+			transform: translate(-16%, 12%);
+			filter: blur(5px);
 			opacity: 0;
 		}
 	}
 
-	@keyframes morph-name {
+	@keyframes cut-name {
 		0%,
-		45%,
+		46%,
 		100% {
-			filter: blur(32px);
+			clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+			transform: translate(13%, -9%);
+			filter: blur(5px);
 			opacity: 0;
 		}
-		50%,
-		95% {
-			filter: blur(8px);
+		49% {
+			clip-path: polygon(0 0, 100% 0, 100% 26%, 0 58%);
+			transform: translate(7%, -4%) skewX(-10deg);
+			filter: blur(1px);
 			opacity: 0.76;
 		}
-		55%,
-		90% {
+		54%,
+		92% {
+			clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+			transform: none;
 			filter: blur(0);
 			opacity: 1;
+		}
+	}
+
+	@keyframes blade-edge {
+		0%,
+		46%,
+		57%,
+		92%,
+		100% {
+			opacity: 0;
+		}
+		47% {
+			opacity: 0;
+			transform: rotate(-15deg) scaleX(0.05);
+		}
+		49% {
+			opacity: 0.98;
+			transform: rotate(-15deg) scaleX(1);
+		}
+		55% {
+			opacity: 0;
+			transform: translateY(16px) rotate(-15deg) scaleX(1.05);
+		}
+		93% {
+			opacity: 0;
+			transform: rotate(13deg) scaleX(0.1);
+		}
+		95% {
+			opacity: 0.63;
+			transform: rotate(13deg) scaleX(0.92);
+		}
+		99% {
+			opacity: 0;
+			transform: translateY(-10px) rotate(13deg) scaleX(1);
+		}
+	}
+
+	@keyframes steel-glow {
+		0%,
+		42%,
+		63%,
+		92%,
+		100% {
+			opacity: 0;
+		}
+		47% {
+			opacity: 0.34;
+			transform: rotate(-15deg) scale(0.46, 0.3);
+		}
+		50% {
+			opacity: 0.94;
+			transform: rotate(-15deg) scale(1, 0.9);
+		}
+		56% {
+			opacity: 0.36;
+			transform: rotate(-15deg) scale(1.15, 1.4);
+		}
+		95% {
+			opacity: 0.42;
+			transform: rotate(13deg) scale(0.84, 0.75);
 		}
 	}
 </style>
