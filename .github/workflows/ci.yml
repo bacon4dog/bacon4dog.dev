@@ -27,7 +27,7 @@ jobs:
       matrix:
         task: [lint, build]
         os: [ubuntu-latest]
-        node_version: [20]
+        node_version: [24]
 
     steps:
       - name: 📥 Checkout code

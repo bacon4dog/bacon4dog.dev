@@ -1,19 +1,19 @@
+import adapter from '@sveltejs/adapter-vercel';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { sveltekit } from '@sveltejs/kit/vite';
-import extractorSvelte from '@unocss/extractor-svelte';
-import UnoCSS from 'unocss/vite';
 import { defineConfig } from 'vite';
-import { partytownVite } from '@builder.io/partytown/utils';
-import { resolve } from 'path';
+import { partytownVite } from '@qwik.dev/partytown/utils';
+import { resolve } from 'node:path';
 
 /** @type {import('vite').UserConfig} */
 export default defineConfig({
 	plugins: [
-		UnoCSS({
-			extractors: [extractorSvelte()]
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter()
 		}),
-		sveltekit(),
 		partytownVite({
-			dest: resolve(__dirname, 'static', '~partytown')
+			dest: resolve(import.meta.dirname, 'static', '~partytown')
 		})
 	]
 });

@@ -1,0 +1,7 @@
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  simple-git-hooks: false
+overrides:
+  # Remove when node-pre-gyp accepts a patched tar release upstream.
+  '@mapbox/node-pre-gyp@2.0.3>tar': 8.0.4
