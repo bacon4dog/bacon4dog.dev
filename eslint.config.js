@@ -28,6 +28,6 @@ export default ts.config(
 		}
 	},
 	{
-		ignores: ['build/', '.svelte-kit/', 'dist/', 'static']
+		ignores: ['build/', '.svelte-kit/', 'dist/', '.vercel/', 'static']
 	}
 );

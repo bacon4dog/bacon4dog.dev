@@ -1,10 +1,11 @@
 <script>
 	import '@unocss/reset/tailwind.css';
-	import 'virtual:uno.css';
-	import { navigating } from '$app/stores';
+	import { navigating } from '$app/state';
+
+	const { children } = $props();
 </script>
 
-{#if $navigating}
+{#if navigating.to}
 	<div class="loading-overlay">
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
@@ -36,13 +37,11 @@
 	</div>
 {/if}
 
-<slot />
+{@render children()}
 
 <style lang="scss">
 	:global(body) {
 		background-color: black;
-		width: 100vw;
-		height: 100vh;
 	}
 
 	:global {
